@@ -1,0 +1,360 @@
+@startuml Hospital Management System
+
+' ====================================
+' CONFIGURACIÓN DE ESTILOS
+' ====================================
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+
+' ====================================
+' ENUMERACIONES
+' ====================================
+enum TipoSangre {
+    A_POSITIVO
+    A_NEGATIVO
+    B_POSITIVO
+    B_NEGATIVO
+    AB_POSITIVO
+    AB_NEGATIVO
+    O_POSITIVO
+    O_NEGATIVO
+    --
+    - descripcion: String
+    + getDescripcion(): String
+}
+
+enum EspecialidadMedica {
+    CARDIOLOGIA
+    NEUROLOGIA
+    PEDIATRIA
+    TRAUMATOLOGIA
+    GINECOLOGIA
+    UROLOGIA
+    OFTALMOLOGIA
+    DERMATOLOGIA
+    PSIQUIATRIA
+    MEDICINA_GENERAL
+    CIRUGIA_GENERAL
+    ANESTESIOLOGIA
+    --
+    - descripcion: String
+    + getDescripcion(): String
+}
+
+enum EstadoCita {
+    PROGRAMADA
+    EN_CURSO
+    COMPLETADA
+    CANCELADA
+    NO_ASISTIO
+    --
+    - descripcion: String
+    + getDescripcion(): String
+}
+
+' ====================================
+' ENTIDADES PRINCIPALES
+' ====================================
+
+abstract class Persona <<MappedSuperclass>> {
+    # nombre: String
+    # apellido: String
+    # dni: String {unique}
+    # fechaNacimiento: LocalDate
+    # tipoSangre: TipoSangre
+    --
+    + getNombre(): String
+    + getApellido(): String
+    + getDni(): String
+    + getFechaNacimiento(): LocalDate
+    + getTipoSangre(): TipoSangre
+    + getNombreCompleto(): String
+    + getEdad(): int
+    - validarString(String, String): String
+    - validarDni(String): String
+}
+
+class Hospital <<Entity>> {
+    - id: Long <<PK>>
+    - nombre: String
+    - direccion: String
+    - telefono: String
+    - departamentos: List<Departamento>
+    - pacientes: List<Paciente>
+    --
+    + getId(): Long
+    + getNombre(): String
+    + getDireccion(): String
+    + getTelefono(): String
+    + getDepartamentos(): List<Departamento>
+    + getPacientes(): List<Paciente>
+    + agregarDepartamento(Departamento): void
+    + agregarPaciente(Paciente): void
+    ~ getInternalDepartamentos(): List<Departamento>
+    ~ getInternalPacientes(): List<Paciente>
+    - validarString(String, String): String
+}
+
+class Departamento <<Entity>> {
+    - id: Long <<PK>>
+    - nombre: String
+    - especialidad: EspecialidadMedica
+    - hospital: Hospital
+    - medicos: List<Medico>
+    - salas: List<Sala>
+    --
+    + getId(): Long
+    + getNombre(): String
+    + getEspecialidad(): EspecialidadMedica
+    + getHospital(): Hospital
+    + getMedicos(): List<Medico>
+    + getSalas(): List<Sala>
+    + setHospital(Hospital): void
+    + agregarMedico(Medico): void
+    + crearSala(String, String): Sala
+    - validarString(String, String): String
+}
+
+class Medico <<Entity>> {
+    - id: Long <<PK>>
+    - matricula: Matricula
+    - especialidad: EspecialidadMedica
+    - departamento: Departamento
+    - citas: List<Cita>
+    --
+    + getId(): Long
+    + getMatricula(): Matricula
+    + getEspecialidad(): EspecialidadMedica
+    + getDepartamento(): Departamento
+    + getCitas(): List<Cita>
+    + setDepartamento(Departamento): void
+    + addCita(Cita): void
+}
+
+class Paciente <<Entity>> {
+    - id: Long <<PK>>
+    - historiaClinica: HistoriaClinica
+    - telefono: String
+    - direccion: String
+    - hospital: Hospital
+    - citas: List<Cita>
+    --
+    + getId(): Long
+    + getHistoriaClinica(): HistoriaClinica
+    + getTelefono(): String
+    + getDireccion(): String
+    + getHospital(): Hospital
+    + getCitas(): List<Cita>
+    + setHospital(Hospital): void
+    + addCita(Cita): void
+    - validarString(String, String): String
+}
+
+class Sala <<Entity>> {
+    - id: Long <<PK>>
+    - numero: String {unique}
+    - tipo: String
+    - departamento: Departamento
+    - citas: List<Cita>
+    --
+    + getId(): Long
+    + getNumero(): String
+    + getTipo(): String
+    + getDepartamento(): Departamento
+    + getCitas(): List<Cita>
+    + addCita(Cita): void
+    - validarString(String, String): String
+}
+
+class Cita <<Entity>> {
+    - id: Long <<PK>>
+    - paciente: Paciente
+    - medico: Medico
+    - sala: Sala
+    - fechaHora: LocalDateTime
+    - costo: BigDecimal
+    - estado: EstadoCita
+    - observaciones: String
+    --
+    + getId(): Long
+    + getPaciente(): Paciente
+    + getMedico(): Medico
+    + getSala(): Sala
+    + getFechaHora(): LocalDateTime
+    + getCosto(): BigDecimal
+    + getEstado(): EstadoCita
+    + getObservaciones(): String
+    + setEstado(EstadoCita): void
+    + setObservaciones(String): void
+    + toCsvString(): String
+    + {static} fromCsvString(String, Map, Map, Map): Cita
+}
+
+class HistoriaClinica <<Entity>> {
+    - id: Long <<PK>>
+    - numeroHistoria: String {unique}
+    - paciente: Paciente
+    - fechaCreacion: LocalDateTime
+    - diagnosticos: List<String>
+    - tratamientos: List<String>
+    - alergias: List<String>
+    --
+    + getId(): Long
+    + getNumeroHistoria(): String
+    + getPaciente(): Paciente
+    + getFechaCreacion(): LocalDateTime
+    + getDiagnosticos(): List<String>
+    + getTratamientos(): List<String>
+    + getAlergias(): List<String>
+    + agregarDiagnostico(String): void
+    + agregarTratamiento(String): void
+    + agregarAlergia(String): void
+    - generarNumeroHistoria(): String
+}
+
+class Matricula <<Embeddable>> {
+    - numero: String {unique}
+    --
+    + getNumero(): String
+    - validarMatricula(String): String
+}
+
+' ====================================
+' RELACIONES DE HERENCIA
+' ====================================
+Persona <|-- Medico
+Persona <|-- Paciente
+
+' ====================================
+' RELACIONES ENTRE ENTIDADES
+' ====================================
+
+' Hospital - Departamento (1:N bidireccional)
+Hospital "1" o-- "0..*" Departamento : contains >
+Departamento "0..*" --> "1" Hospital : belongs to >
+
+' Hospital - Paciente (1:N bidireccional)
+Hospital "1" o-- "0..*" Paciente : registers >
+Paciente "0..*" --> "0..1" Hospital : registered in >
+
+' Departamento - Medico (1:N bidireccional)
+Departamento "1" o-- "0..*" Medico : has >
+Medico "0..*" --> "0..1" Departamento : works in >
+
+' Departamento - Sala (1:N bidireccional)
+Departamento "1" *-- "0..*" Sala : has >
+Sala "0..*" --> "1" Departamento : belongs to >
+
+' Paciente - HistoriaClinica (1:1 bidireccional)
+Paciente "1" *-- "1" HistoriaClinica : has >
+HistoriaClinica "1" --> "1" Paciente : belongs to >
+
+' Cita - Paciente (N:1)
+Cita "0..*" --> "1" Paciente : scheduled for >
+Paciente "1" o-- "0..*" Cita : has >
+
+' Cita - Medico (N:1)
+Cita "0..*" --> "1" Medico : attended by >
+Medico "1" o-- "0..*" Cita : attends >
+
+' Cita - Sala (N:1)
+Cita "0..*" --> "1" Sala : takes place in >
+Sala "1" o-- "0..*" Cita : hosts >
+
+' ====================================
+' RELACIONES CON ENUMERACIONES
+' ====================================
+Persona --> TipoSangre : has >
+Medico --> EspecialidadMedica : specialized in >
+Departamento --> EspecialidadMedica : specialized in >
+Cita --> EstadoCita : has >
+
+' ====================================
+' RELACIONES CON EMBEDDABLE
+' ====================================
+Medico *-- Matricula : has >
+
+' ====================================
+' NOTAS Y ANOTACIONES
+' ====================================
+note right of Hospital
+  **Aggregate Root (DDD)**
+  - Controla acceso a Departamentos y Pacientes
+  - Cascade: ALL
+  - OrphanRemoval: true
+
+  **Tabla:** hospitales
+  **JPA:** @Entity
+end note
+
+note right of Persona
+  **Abstract Base Class**
+  - Superclase para Medico y Paciente
+  - No se persiste directamente
+  - Herencia: TABLE_PER_CLASS implícita
+
+  **JPA:** @MappedSuperclass
+  **Lombok:** @SuperBuilder
+end note
+
+note bottom of HistoriaClinica
+  **Auto-generada al crear Paciente**
+  - numeroHistoria: HC-{DNI}-{timestamp}
+  - Relación 1:1 con unique constraint
+
+  **⚠️ CRÍTICO:**
+  NO crear manualmente para pacientes existentes
+  Usar: paciente.getHistoriaClinica()
+end note
+
+note top of Cita
+  **Validaciones de Negocio:**
+  1. fechaHora no puede ser en el pasado
+  2. costo > 0
+  3. especialidad médico == especialidad sala
+  4. Disponibilidad médico (buffer 2h)
+  5. Disponibilidad sala (buffer 2h)
+
+  **Cascade:** PERSIST, MERGE
+end note
+
+note left of Matricula
+  **Value Object (DDD)**
+  - Formato: MP-\\d{4,6}
+  - Ejemplo: MP-12345
+
+  **JPA:** @Embeddable
+end note
+
+' ====================================
+' LEYENDA
+' ====================================
+legend bottom
+  **Sistema de Gestión Hospitalaria**
+
+  **Tecnologías:**
+  - Java 17+
+  - JPA 3.1.0 / Hibernate 6.4.4
+  - Lombok 1.18.38
+  - H2 Database 2.2.224
+
+  **Patrones de Diseño:**
+  - Aggregate Root (Hospital)
+  - Builder Pattern (todas las entidades)
+  - Value Object (Matricula)
+  - Domain-Driven Design (DDD)
+
+  **Base de Datos:** H2 file-based (./data/hospidb)
+
+  **Símbolos:**
+  o-- : Composición (ownership débil)
+  *-- : Composición (ownership fuerte)
+  --> : Asociación / Navegabilidad
+end legend
+
+@enduml

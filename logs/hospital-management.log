@@ -1,0 +1,792 @@
+2025-10-03 12:22:29.026 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2025-10-03 12:22:29.601 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-03 12:22:33.037 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(h1_0.id) 
+    from
+        hospitales h1_0 
+    where
+        h1_0.nombre=?
+2025-10-03 12:22:33.181 [main] DEBUG org.hibernate.SQL - 
+    select
+        h1_0.id,
+        h1_0.direccion,
+        h1_0.nombre,
+        h1_0.telefono 
+    from
+        hospitales h1_0
+2025-10-03 12:22:33.219 [main] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.hospital_id,
+        d1_0.id,
+        d1_0.especialidad,
+        d1_0.nombre 
+    from
+        departamentos d1_0 
+    where
+        d1_0.hospital_id=?
+2025-10-03 12:22:33.237 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.hospital_id,
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        hc1_0.id,
+        hc1_0.fecha_creacion,
+        hc1_0.numero_historia,
+        hc1_0.paciente_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0 
+    left join
+        historias_clinicas hc1_0 
+            on p1_0.id=hc1_0.paciente_id 
+    where
+        p1_0.hospital_id=?
+2025-10-03 12:22:33.252 [main] DEBUG org.hibernate.SQL - 
+    select
+        m1_0.id,
+        m1_0.apellido,
+        m1_0.departamento_id,
+        m1_0.dni,
+        m1_0.especialidad,
+        m1_0.fecha_nacimiento,
+        m1_0.numero_matricula,
+        m1_0.nombre,
+        m1_0.tipo_sangre 
+    from
+        medicos m1_0
+2025-10-03 12:22:33.276 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        p1_0.hospital_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0
+2025-10-03 12:22:33.337 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora
+2025-10-03 12:22:33.396 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:22:33.411 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:22:33.411 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:22:33.442 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora 
+    fetch
+        first ? rows only
+2025-10-03 12:22:33.460 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.468 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.471 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.471 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.471 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.471 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.479 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.479 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.481 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.481 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.481 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.489 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:22:33.491 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:22:33.491 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:22:33.499 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:22:33.499 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:22:33.499 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:22:33.499 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(s1_0.id) 
+    from
+        salas s1_0
+2025-10-03 12:22:33.506 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(p1_0.id) 
+    from
+        pacientes p1_0
+2025-10-03 12:52:40.033 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2025-10-03 12:52:40.449 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-03 12:52:43.409 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(h1_0.id) 
+    from
+        hospitales h1_0 
+    where
+        h1_0.nombre=?
+2025-10-03 12:52:43.446 [main] DEBUG org.hibernate.SQL - 
+    select
+        h1_0.id,
+        h1_0.direccion,
+        h1_0.nombre,
+        h1_0.telefono 
+    from
+        hospitales h1_0
+2025-10-03 12:52:43.492 [main] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.hospital_id,
+        d1_0.id,
+        d1_0.especialidad,
+        d1_0.nombre 
+    from
+        departamentos d1_0 
+    where
+        d1_0.hospital_id=?
+2025-10-03 12:52:43.502 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.hospital_id,
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        hc1_0.id,
+        hc1_0.fecha_creacion,
+        hc1_0.numero_historia,
+        hc1_0.paciente_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0 
+    left join
+        historias_clinicas hc1_0 
+            on p1_0.id=hc1_0.paciente_id 
+    where
+        p1_0.hospital_id=?
+2025-10-03 12:52:43.517 [main] DEBUG org.hibernate.SQL - 
+    select
+        m1_0.id,
+        m1_0.apellido,
+        m1_0.departamento_id,
+        m1_0.dni,
+        m1_0.especialidad,
+        m1_0.fecha_nacimiento,
+        m1_0.numero_matricula,
+        m1_0.nombre,
+        m1_0.tipo_sangre 
+    from
+        medicos m1_0
+2025-10-03 12:52:43.531 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        p1_0.hospital_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0
+2025-10-03 12:52:43.555 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora
+2025-10-03 12:52:43.572 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:52:43.577 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:52:43.579 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 12:52:43.602 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora 
+    fetch
+        first ? rows only
+2025-10-03 12:52:43.616 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.618 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.620 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.621 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.622 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.624 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.625 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.627 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.629 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.630 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.632 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.634 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 12:52:43.637 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:52:43.640 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:52:43.642 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:52:43.646 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:52:43.648 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 12:52:43.651 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(s1_0.id) 
+    from
+        salas s1_0
+2025-10-03 12:52:43.653 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(p1_0.id) 
+    from
+        pacientes p1_0
+2025-10-03 13:13:35.948 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2025-10-03 13:13:36.408 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-03 13:13:39.629 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(h1_0.id) 
+    from
+        hospitales h1_0 
+    where
+        h1_0.nombre=?
+2025-10-03 13:13:39.672 [main] DEBUG org.hibernate.SQL - 
+    select
+        h1_0.id,
+        h1_0.direccion,
+        h1_0.nombre,
+        h1_0.telefono 
+    from
+        hospitales h1_0
+2025-10-03 13:13:39.714 [main] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.hospital_id,
+        d1_0.id,
+        d1_0.especialidad,
+        d1_0.nombre 
+    from
+        departamentos d1_0 
+    where
+        d1_0.hospital_id=?
+2025-10-03 13:13:39.732 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.hospital_id,
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        hc1_0.id,
+        hc1_0.fecha_creacion,
+        hc1_0.numero_historia,
+        hc1_0.paciente_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0 
+    left join
+        historias_clinicas hc1_0 
+            on p1_0.id=hc1_0.paciente_id 
+    where
+        p1_0.hospital_id=?
+2025-10-03 13:13:39.766 [main] DEBUG org.hibernate.SQL - 
+    select
+        m1_0.id,
+        m1_0.apellido,
+        m1_0.departamento_id,
+        m1_0.dni,
+        m1_0.especialidad,
+        m1_0.fecha_nacimiento,
+        m1_0.numero_matricula,
+        m1_0.nombre,
+        m1_0.tipo_sangre 
+    from
+        medicos m1_0
+2025-10-03 13:13:39.783 [main] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0.apellido,
+        p1_0.direccion,
+        p1_0.dni,
+        p1_0.fecha_nacimiento,
+        p1_0.hospital_id,
+        p1_0.nombre,
+        p1_0.telefono,
+        p1_0.tipo_sangre 
+    from
+        pacientes p1_0
+2025-10-03 13:13:39.808 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora
+2025-10-03 13:13:39.833 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 13:13:39.836 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 13:13:39.839 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.departamento_id,
+        s1_0.numero,
+        s1_0.tipo 
+    from
+        salas s1_0 
+    where
+        s1_0.id=?
+2025-10-03 13:13:39.860 [main] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.costo,
+        c1_0.estado,
+        c1_0.fecha_hora,
+        c1_0.medico_id,
+        c1_0.observaciones,
+        c1_0.paciente_id,
+        c1_0.sala_id 
+    from
+        citas c1_0 
+    order by
+        c1_0.fecha_hora 
+    fetch
+        first ? rows only
+2025-10-03 13:13:39.873 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.878 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.880 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.881 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.883 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.885 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.886 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.888 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.890 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.892 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.893 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.894 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(m1_0.id) 
+    from
+        medicos m1_0 
+    where
+        m1_0.especialidad=?
+2025-10-03 13:13:39.898 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 13:13:39.900 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 13:13:39.901 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 13:13:39.904 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 13:13:39.905 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(c1_0.id) 
+    from
+        citas c1_0 
+    where
+        c1_0.estado=?
+2025-10-03 13:13:39.908 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(s1_0.id) 
+    from
+        salas s1_0
+2025-10-03 13:13:39.911 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(p1_0.id) 
+    from
+        pacientes p1_0
